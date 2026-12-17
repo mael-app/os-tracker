@@ -1,5 +1,7 @@
 {
   lib,
+  aws-lc,
+  pkg-config,
   rustPlatform,
 }:
 
@@ -18,10 +20,16 @@ rustPlatform.buildRustPackage {
       ../Cargo.toml
       ../Cargo.lock
       ../src
+      # Read by the tests.
+      ../config.example.toml
     ];
   };
 
   cargoLock.lockFile = ../Cargo.lock;
+
+  # nixpkgs makes aws-lc-sys, the TLS backend, link the system library.
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ aws-lc ];
 
   meta = {
     inherit (manifest) description;
