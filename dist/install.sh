@@ -45,7 +45,7 @@ install -m 755 "${TMP_DIR}/os-tracker" "${BIN_DIR}/os-tracker"
 mkdir -p "$CONFIG_DIR"
 if [ ! -f "${CONFIG_DIR}/config.toml" ]; then
     cat << 'CONFIG_EOF' > "${CONFIG_DIR}/config.toml"
-api_url = "https://os-tracker.mael-app.workers.dev"
+api_url = "https://os-tracker.justmael.me"
 token = "your-secret-token-here"
 interval_secs = 120
 CONFIG_EOF

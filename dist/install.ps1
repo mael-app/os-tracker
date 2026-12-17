@@ -100,7 +100,7 @@ if (-not (Test-Path $ConfigDir)) {
 $ConfigFile = Join-Path $ConfigDir "config.toml"
 if (-not (Test-Path $ConfigFile)) {
     $DefaultConfig = @"
-api_url = "https://os-tracker.mael-app.workers.dev"
+api_url = "https://os-tracker.justmael.me"
 token = "your-secret-token-here"
 interval_secs = 120
 "@

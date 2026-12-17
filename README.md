@@ -13,7 +13,7 @@ Create your local configuration file at:
 - **Windows:** `%APPDATA%\os-tracker\config.toml` (or `~/.config/os-tracker/config.toml`)
 
 ```toml
-api_url = "https://os-tracker.mael-app.workers.dev"
+api_url = "https://os-tracker.justmael.me"
 token = "<YOUR_AUTH_TOKEN>"
 interval_secs = 120
 ```
@@ -98,7 +98,7 @@ Then, in a Home Manager module:
 
   services.os-tracker = {
     enable = true;
-    apiUrl = "https://os-tracker.mael-app.workers.dev";
+    apiUrl = "https://os-tracker.justmael.me";
     interval = 120;
     tokenFile = "${config.home.homeDirectory}/.config/os-tracker/token.env";
   };
@@ -179,6 +179,10 @@ Deploy the D1 database and Edge Worker in one automated step:
 ./scripts/setup.sh
 ```
 
+### Custom Domain (Terraform)
+
+`terraform/` attaches `os-tracker.justmael.me` to the worker, which creates its DNS record and certificate. Pull requests show the plan, and merging to `main` applies it. The state is kept in the `os-tracker-tfstate` R2 bucket.
+
 ### API Endpoints
 
 - `POST /heartbeat`: Authenticated endpoint (`Authorization: Bearer <AUTH_TOKEN>`) receiving `{ "os": "macos" | "linux" | "nixos" | "windows" }`. The daemon reports `nixos` when `/etc/os-release` says so, and `linux` on every other distribution.
@@ -204,7 +208,7 @@ Deploy the D1 database and Edge Worker in one automated step:
 ```javascript
 async function updateOsStatus() {
   try {
-    const res = await fetch("https://os-tracker.mael-app.workers.dev/status");
+    const res = await fetch("https://os-tracker.justmael.me/status");
     const data = await res.json();
     const badge = document.getElementById("os-badge");
 
