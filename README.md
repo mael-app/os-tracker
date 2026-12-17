@@ -56,7 +56,8 @@ brew services start os-tracker
 
 ```bash
 # 1. Download and install the latest .deb package
-curl -fsSL https://github.com/mael-app/os-tracker/releases/latest/download/os-tracker_0.1.0-1_amd64.deb -o os-tracker.deb
+DEB_URL=$(curl -fsSL https://api.github.com/repos/mael-app/os-tracker/releases/latest | grep -o 'https://[^"]*_amd64\.deb')
+curl -fsSL "$DEB_URL" -o os-tracker.deb
 sudo apt install ./os-tracker.deb
 rm os-tracker.deb
 
@@ -71,7 +72,7 @@ systemctl --user enable --now os-tracker
 #### Option B: Standalone Script (All Linux Distributions, No Root Required)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mael-app/os-tracker/main/dist/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/mael-app/os-tracker/main/dist/install.sh | bash
 ```
 
 #### Option C: NixOS / Home Manager (Nix flake)
